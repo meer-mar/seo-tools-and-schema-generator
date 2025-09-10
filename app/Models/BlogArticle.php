@@ -69,10 +69,10 @@ class BlogArticle extends Model
   /**
    * Get the comments for the blog article.
    */
-  public function comments()
-  {
-      return $this->morphMany(Comment::class, 'commentable');
-  }
+//   public function comments()
+//   {
+//       return $this->morphMany(Comment::class, 'commentable');
+//   }
 
   /**
    * Scope a query to only include featured articles.

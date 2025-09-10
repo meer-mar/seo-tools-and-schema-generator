@@ -69,8 +69,8 @@ Route::controller(FrontendController::class)->group(function () {
 /// Public routes
 Route::controller(SiteController::class)->group(function () {
   // Main page
-  Route::get('/', 'index')
-    ->name('home');
+//   Route::get('/', 'index')
+//     ->name('home');
 });
 Route::post('/contact', [ContactController::class, 'send']);
 /// Protected routes
