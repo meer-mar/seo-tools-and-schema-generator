@@ -109,13 +109,51 @@ class FrontendController extends Controller
 
         $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 
-        return view("frontend.index",
-        compact(
-            'page', 'setting', 'schemaMarkup'
-        )
+        return view(
+            "frontend.index",
+            compact(
+                'page',
+                'setting',
+                'schemaMarkup'
+            )
         );
     }
 
+    public function features()
+    {
+        $page = Page::where('slug', 'features')->first();
+        return view('frontend.features', compact('page'));
+    }
+
+    public function metagenerator()
+    {
+        $page = Page::where('slug', 'meta-generator')->first();
+        return view('frontend.toolpages.meta-generator', compact('page'));
+    }
+       public function schemagenerator()
+    {
+        $page = Page::where('slug', 'meta-generator')->first();
+        return view('frontend.toolpages.schema-generator', compact('page'));
+    }
+
+
+    public function sitemapgenerator()
+    {
+        $page = Page::where('slug', 'sitemap-generator')->first();
+        return view('frontend.toolpages.stemap-gennerator', compact('page'));
+    }
+
+    public function robotsgenerator()
+    {
+        $page = Page::where('slug', 'robots-generator')->first();
+        return view('frontend.toolpages.robots-generator', compact('page'));
+    }
+
+    public function robotsvalidator()
+    {
+        $page = Page::where('slug', 'robots-validator')->first();
+        return view('frontend.toolpages.robots-validator', compact('page'));
+    }
 
     /*
 |--------------------------------------------------------------------------
@@ -125,45 +163,52 @@ class FrontendController extends Controller
 
     public function bloglist(Request $request, $categorySlug = null)
     {
-        // $page       = Page::where('slug', 'blog-listing')->first();
         $page = Page::where('slug', 'blog-listing')->first();
-        // dd($page->page_name);
-        $setting    = WebSetting::first();
-        $site_name  = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $setting = WebSetting::first();
+        $site_name = config('seotools.opengraph.defaults.site_name', config('app.name'));
 
         // Categories for sidebar
         $categories = BlogCategory::where('status', 1)
             ->orderBy('title')
             ->get();
 
-        // Blogs fetching
+        // Start blogs query
+        $blogsQuery = BlogArticle::where('status', 1)
+            ->whereHas('category', function ($query) {
+                $query->where('status', 1);
+            });
+
+        // Filter by category slug if provided
         if ($categorySlug) {
             $category = BlogCategory::where('slug', $categorySlug)
                 ->where('status', 1)
                 ->first();
 
             if ($category) {
-                $blogs = BlogArticle::where('blog_category_id', $category->id)
-                    ->where('status', 1)
-                    ->orderBy('updated_at', 'desc') // newest first
-                    ->paginate(10);
+                $blogsQuery->where('blog_category_id', $category->id);
             } else {
-                $blogs = collect(); // empty if no category found
+                $blogsQuery->whereRaw('1=0'); // return empty
             }
-        } else {
-            $blogs = BlogArticle::where('status', 1)
-                ->whereHas('category', function ($query) {
-                    $query->where('status', 1);
-                })
-                ->orderBy('updated_at', 'desc') // newest first
-                ->paginate(6);
         }
 
-        // Attach instructor data
+        // Filter by search keyword (title OR category)
+        if ($request->filled('search')) {
+            $searchTerm = $request->search;
+            $blogsQuery->where(function ($query) use ($searchTerm) {
+                $query->where('title', 'LIKE', "%{$searchTerm}%")
+                    ->orWhereHas('category', function ($catQuery) use ($searchTerm) {
+                        $catQuery->where('title', 'LIKE', "%{$searchTerm}%");
+                    });
+            });
+        }
+
+        // Finally paginate
+        $blogs = $blogsQuery->orderBy('updated_at', 'desc')->paginate(6);
+
+        // Attach instructor
         foreach ($blogs as $bc) {
             $bc->instructor = User::find($bc->author_id);
         }
-
         // Sidebar data
         $tags        = Tag::all();
         $categories  = BlogCategory::orderby('views_count', 'desc')->take(7)->get();

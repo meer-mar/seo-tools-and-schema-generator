@@ -3,7 +3,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>SchemaCraft Pro</h3>
+                    <h3>{{$webSettings->site_title}}</h3>
                     <p>The next generation schema markup generator with Web3 technology.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-twitter"></i></a>

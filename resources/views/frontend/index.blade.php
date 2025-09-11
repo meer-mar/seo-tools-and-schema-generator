@@ -2,61 +2,59 @@
 
 {{-- @section --}}
 @section('content')
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="floating-icons">
-            <div class="floating-icon"><i class="fas fa-cube"></i></div>
-            <div class="floating-icon"><i class="fas fa-database"></i></div>
-            <div class="floating-icon"><i class="fas fa-code"></i></div>
-            <div class="floating-icon"><i class="fas fa-link"></i></div>
-            <div class="floating-icon"><i class="fas fa-bolt"></i></div>
-            <div class="floating-icon"><i class="fas fa-globe"></i></div>
-        </div>
+       <!-- Hero Section -->
+  @include('includes.hero-section')
 
-        <div class="shape-3d"></div>
-        <div class="shape-3d"></div>
-
-        <div class="container hero-content">
-            <h1>Advanced Schema Generator</h1>
-            <p>Create structured data markup easily with our Web3-inspired tool. Improve your SEO and visibility in search
-                results with JSON-LD code generation.</p>
-            <button class="btn btn-primary">Generate Schema</button>
-        </div>
-    </section>
-
-    <!-- Generator Section -->
-    <section class="generator">
+    <!-- Main Tools Section -->
+    <section class="main-tools">
         <div class="container">
-            <div class="schema-type-selector">
-                <div class="schema-type active" data-type="article">
-                    <i class="fas fa-article"></i>
-                    <span>Article</span>
-                </div>
-                <div class="schema-type" data-type="book">
-                    <i class="fas fa-book"></i>
-                    <span>Book</span>
-                </div>
-                <div class="schema-type" data-type="event">
-                    <i class="fas fa-calendar-day"></i>
-                    <span>Event</span>
-                </div>
-                <div class="schema-type" data-type="product">
-                    <i class="fas fa-tag"></i>
-                    <span>Product</span>
-                </div>
-                <div class="schema-type" data-type="recipe">
-                    <i class="fas fa-utensils"></i>
-                    <span>Recipe</span>
-                </div>
-                <div class="schema-type" data-type="video">
-                    <i class="fas fa-video"></i>
-                    <span>Video</span>
-                </div>
-                <div class="schema-type" data-type="faq">
-                    <i class="fas fa-question-circle"></i>
-                    <span>FAQ</span>
-                </div>
-            </div>
+            <!-- Tab Navigation -->
+  @include('includes.tabs-navigation')
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Schema Generator Tab -->
+                <div class="tab-pane active" id="schema-generator">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="tool-info">
+                            <h3>Schema Markup Generator</h3>
+                            <p>Generate structured data markup for better SEO and search engine visibility</p>
+                        </div>
+                    </div>
+
+                    <div class="schema-type-selector">
+                        <div class="schema-type active" data-type="article">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Article</span>
+                        </div>
+                        <div class="schema-type" data-type="book">
+                            <i class="fas fa-book"></i>
+                            <span>Book</span>
+                        </div>
+                        <div class="schema-type" data-type="event">
+                            <i class="fas fa-calendar-day"></i>
+                            <span>Event</span>
+                        </div>
+                        <div class="schema-type" data-type="product">
+                            <i class="fas fa-tag"></i>
+                            <span>Product</span>
+                        </div>
+                        <div class="schema-type" data-type="recipe">
+                            <i class="fas fa-utensils"></i>
+                            <span>Recipe</span>
+                        </div>
+                        <div class="schema-type" data-type="video">
+                            <i class="fas fa-video"></i>
+                            <span>Video</span>
+                        </div>
+                        <div class="schema-type" data-type="faq">
+                            <i class="fas fa-question-circle"></i>
+                            <span>FAQ</span>
+                        </div>
+                    </div>
 
             <div class="generator-container">
                 <div class="card input-container">
@@ -74,8 +72,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="article-headline">Headline *</label>
-                                <input type="text" id="article-headline" class="form-control"
-                                    placeholder="Article headline" required>
+                                <input type="text" id="article-headline" class="form-control" placeholder="Article headline" required>
                             </div>
                             <div class="form-group">
                                 <label for="article-description">Description</label>
@@ -83,8 +80,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="article-author">Author *</label>
-                                <input type="text" id="article-author" class="form-control" placeholder="Author name"
-                                    required>
+                                <input type="text" id="article-author" class="form-control" placeholder="Author name" required>
                             </div>
                             <div class="form-group">
                                 <label for="article-date">Date Published *</label>
@@ -99,8 +95,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="article-image">Image URL *</label>
-                                <input type="url" id="article-image" class="form-control"
-                                    placeholder="https://example.com/image.jpg" required>
+                                <input type="url" id="article-image" class="form-control" placeholder="https://example.com/image.jpg" required>
                             </div>
                         </div>
 
@@ -111,13 +106,11 @@
                             </div>
                             <div class="form-group">
                                 <label for="article-publisher">Publisher Name *</label>
-                                <input type="text" id="article-publisher" class="form-control"
-                                    placeholder="Publisher name" required>
+                                <input type="text" id="article-publisher" class="form-control" placeholder="Publisher name" required>
                             </div>
                             <div class="form-group">
                                 <label for="article-publisher-logo">Publisher Logo URL</label>
-                                <input type="url" id="article-publisher-logo" class="form-control"
-                                    placeholder="https://example.com/logo.jpg">
+                                <input type="url" id="article-publisher-logo" class="form-control" placeholder="https://example.com/logo.jpg">
                             </div>
                         </div>
                     </div>
@@ -131,13 +124,11 @@
                             </div>
                             <div class="form-group">
                                 <label for="book-name">Book Title *</label>
-                                <input type="text" id="book-name" class="form-control" placeholder="Book title"
-                                    required>
+                                <input type="text" id="book-name" class="form-control" placeholder="Book title" required>
                             </div>
                             <div class="form-group">
                                 <label for="book-author">Author *</label>
-                                <input type="text" id="book-author" class="form-control" placeholder="Author name"
-                                    required>
+                                <input type="text" id="book-author" class="form-control" placeholder="Author name" required>
                             </div>
                             <div class="form-group">
                                 <label for="book-isbn">ISBN</label>
@@ -156,8 +147,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="book-image">Cover Image URL *</label>
-                                <input type="url" id="book-image" class="form-control"
-                                    placeholder="https://example.com/cover.jpg" required>
+                                <input type="url" id="book-image" class="form-control" placeholder="https://example.com/cover.jpg" required>
                             </div>
                         </div>
 
@@ -168,8 +158,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="book-publisher">Publisher Name</label>
-                                <input type="text" id="book-publisher" class="form-control"
-                                    placeholder="Publisher name">
+                                <input type="text" id="book-publisher" class="form-control" placeholder="Publisher name">
                             </div>
                             <div class="form-group">
                                 <label for="book-format">Book Format</label>
@@ -192,8 +181,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="event-name">Event Name *</label>
-                                <input type="text" id="event-name" class="form-control" placeholder="Event name"
-                                    required>
+                                <input type="text" id="event-name" class="form-control" placeholder="Event name" required>
                             </div>
                             <div class="form-group">
                                 <label for="event-start-date">Start Date & Time *</label>
@@ -216,13 +204,11 @@
                             </div>
                             <div class="form-group">
                                 <label for="event-location-name">Location Name *</label>
-                                <input type="text" id="event-location-name" class="form-control"
-                                    placeholder="Venue name" required>
+                                <input type="text" id="event-location-name" class="form-control" placeholder="Venue name" required>
                             </div>
                             <div class="form-group">
                                 <label for="event-address">Address</label>
-                                <input type="text" id="event-address" class="form-control"
-                                    placeholder="Street address">
+                                <input type="text" id="event-address" class="form-control" placeholder="Street address">
                             </div>
                             <div class="form-group">
                                 <label for="event-city">City</label>
@@ -241,13 +227,11 @@
                             </div>
                             <div class="form-group">
                                 <label for="event-offer-url">Ticket URL</label>
-                                <input type="url" id="event-offer-url" class="form-control"
-                                    placeholder="https://example.com/tickets">
+                                <input type="url" id="event-offer-url" class="form-control" placeholder="https://example.com/tickets">
                             </div>
                             <div class="form-group">
                                 <label for="event-price">Price</label>
-                                <input type="number" id="event-price" class="form-control" placeholder="0.00"
-                                    step="0.01">
+                                <input type="number" id="event-price" class="form-control" placeholder="0.00" step="0.01">
                             </div>
                             <div class="form-group">
                                 <label for="event-currency">Currency</label>
@@ -270,8 +254,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="product-name">Product Name *</label>
-                                <input type="text" id="product-name" class="form-control" placeholder="Product name"
-                                    required>
+                                <input type="text" id="product-name" class="form-control" placeholder="Product name" required>
                             </div>
                             <div class="form-group">
                                 <label for="product-description">Description</label>
@@ -294,8 +277,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="product-image">Image URL *</label>
-                                <input type="url" id="product-image" class="form-control"
-                                    placeholder="https://example.com/product.jpg" required>
+                                <input type="url" id="product-image" class="form-control" placeholder="https://example.com/product.jpg" required>
                             </div>
                         </div>
 
@@ -306,8 +288,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="product-price">Price *</label>
-                                <input type="number" id="product-price" class="form-control" placeholder="0.00"
-                                    step="0.01" required>
+                                <input type="number" id="product-price" class="form-control" placeholder="0.00" step="0.01" required>
                             </div>
                             <div class="form-group">
                                 <label for="product-currency">Currency *</label>
@@ -338,8 +319,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="recipe-name">Recipe Name *</label>
-                                <input type="text" id="recipe-name" class="form-control" placeholder="Recipe name"
-                                    required>
+                                <input type="text" id="recipe-name" class="form-control" placeholder="Recipe name" required>
                             </div>
                             <div class="form-group">
                                 <label for="recipe-description">Description</label>
@@ -385,8 +365,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="recipe-image">Image URL *</label>
-                                <input type="url" id="recipe-image" class="form-control"
-                                    placeholder="https://example.com/recipe.jpg" required>
+                                <input type="url" id="recipe-image" class="form-control" placeholder="https://example.com/recipe.jpg" required>
                             </div>
                         </div>
                     </div>
@@ -418,8 +397,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="video-name">Video Title *</label>
-                                <input type="text" id="video-name" class="form-control" placeholder="Video title"
-                                    required>
+                                <input type="text" id="video-name" class="form-control" placeholder="Video title" required>
                             </div>
                             <div class="form-group">
                                 <label for="video-description">Description</label>
@@ -442,18 +420,15 @@
                             </div>
                             <div class="form-group">
                                 <label for="video-thumbnail">Thumbnail URL *</label>
-                                <input type="url" id="video-thumbnail" class="form-control"
-                                    placeholder="https://example.com/thumbnail.jpg" required>
+                                <input type="url" id="video-thumbnail" class="form-control" placeholder="https://example.com/thumbnail.jpg" required>
                             </div>
                             <div class="form-group">
                                 <label for="video-url">Video URL *</label>
-                                <input type="url" id="video-url" class="form-control"
-                                    placeholder="https://example.com/video.mp4" required>
+                                <input type="url" id="video-url" class="form-control" placeholder="https://example.com/video.mp4" required>
                             </div>
                             <div class="form-group">
                                 <label for="video-embed-url">Embed URL</label>
-                                <input type="url" id="video-embed-url" class="form-control"
-                                    placeholder="https://example.com/embed/video">
+                                <input type="url" id="video-embed-url" class="form-control" placeholder="https://example.com/embed/video">
                             </div>
                         </div>
 
@@ -464,8 +439,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="video-publisher">Publisher Name</label>
-                                <input type="text" id="video-publisher" class="form-control"
-                                    placeholder="Publisher name">
+                                <input type="text" id="video-publisher" class="form-control" placeholder="Publisher name">
                             </div>
                         </div>
                     </div>
@@ -483,8 +457,9 @@
                         <span>Enable Editing</span>
                     </div>
                     @verbatim
-                        <pre class="code-output" id="code-output" contenteditable="false">
-                            {
+
+
+                    <pre class="code-output" id="code-output" contenteditable="false">{
                                 "@context": "https://schema.org",
                                 "@type": "Article",
                                 "headline": "Your article headline",
@@ -499,22 +474,25 @@
                                     "@type": "Organization",
                                     "name": "Publisher Name",
                                     "logo": {
-                                        "@type": "ImageObject",
-                                        "url": "https://example.com/logo.jpg"
+                                    "@type": "ImageObject",
+                                    "url": "https://example.com/logo.jpg"
                                     }
                                 }
-                            }
-                            </pre>
+                                }
+
+                    </pre>
                     @endverbatim
 
                     <div class="action-buttons">
                         <button class="btn btn-primary" id="copy-btn"><i class="fas fa-copy"></i> Copy Code</button>
-                        <button class="btn btn-success" id="validate-btn"><i class="fas fa-check-circle"></i>
-                            Validate</button>
+                        <button class="btn btn-success" id="validate-btn"><i class="fas fa-check-circle"></i> Validate</button>
                         <button class="btn btn-warning" id="test-btn"><i class="fas fa-vial"></i> Test</button>
                         <button class="btn btn-error" id="reset-btn"><i class="fas fa-redo"></i> Reset</button>
                     </div>
                 </div>
+            </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -551,4 +529,6 @@
             </div>
         </div>
     </section>
+
+
 @endsection

@@ -7,16 +7,20 @@
         <div class="container">
             <div class="header-content">
                 <div class="header-text">
-                    <h1>SchemaCraft Blog</h1>
+                    <h1>{{ $webSettings->site_title }} Blog</h1>
                     <p>Latest news, tutorials, and insights about schema markup and SEO</p>
                 </div>
                 <div class="header-search">
                     <div class="search-wrapper">
-                        <input type="text" id="header-search-input" placeholder="Search articles...">
-                        <button type="button" class="search-btn">
-                            <i class="fas fa-search"></i>
-                        </button>
+                        <form action="{{ route('bloglist') }}" method="GET">
+                            <input type="text" name="search" id="header-search-input" placeholder="Search articles..."
+                                value="{{ request('search') }}">
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
