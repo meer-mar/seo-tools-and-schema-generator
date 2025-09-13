@@ -54,11 +54,11 @@
 
         <!-- Author Bio -->
         <div class="author-card">
-            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe" class="author-avatar">
+            <img src="{{ asset('assets/meer.JPG') }}" alt="Meer Shah" class="author-avatar">
             <div class="author-info">
-                <h4>John Doe</h4>
+                <h4>Meer Shah</h4>
                 <span class="author-title">Senior SEO Specialist</span>
-                <p class="author-bio">John is a digital marketing expert with over 10 years of experience in SEO and
+                <p class="author-bio">Meer is a digital marketing expert with over 2 years of experience in SEO and
                     content strategy. He specializes in technical SEO and data-driven marketing.</p>
                 <div class="social-links">
                     <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -70,42 +70,20 @@
 
         <!-- Post Navigation -->
         <div class="post-navigation">
-            <a href="#" class="nav-link prev">
-                <i class="fas fa-arrow-left"></i>
-                <span>Previous Post</span>
-            </a>
-            <a href="#" class="nav-link next">
-                <span>Next Post</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
+            @if ($previous)
+                <a href="{{ route('blogshow', $previous->slug) }}" class="nav-link prev">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>{{ $previous->title }}</span>
+                </a>
+            @endif
+
+            @if ($next)
+                <a href="{{ route('blogshow', $next->slug) }}" class="nav-link next">
+                    <span>{{ $next->title }}</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            @endif
         </div>
+
     </main>
 @endsection
-<div class="post-header">
-    {{-- Breadcrumb --}}
-    <div class="breadcrumb">
-        <a href="{{ route('bloglist') }}" style="color:var(--secondary); text-decoration:none;">Blog</a> /
-        <span id="post-category">{{ $article->category->title ?? 'Uncategorized' }}</span>
-    </div>
-
-    {{-- Title --}}
-    <h1 class="post-title" id="post-title">{{ $article->title }}</h1>
-
-    {{-- Meta --}}
-    <div class="post-meta">
-        <span id="post-date">
-            <i class="far fa-calendar"></i> {{ $article->created_at->format('M Y') }}
-        </span>
-        <span id="post-read">
-            <i class="far fa-clock"></i> 6 min
-        </span>
-    </div>
-</div>
-
-{{-- Cover Image --}}
-<img id="post-cover" class="post-cover" src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->title }}">
-
-{{-- Content --}}
-<article class="post-content" id="post-content">
-    {!! $article->description !!}
-</article>

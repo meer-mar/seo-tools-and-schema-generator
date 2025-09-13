@@ -66,12 +66,6 @@ function initializeTabSystem() {
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabPanes = document.querySelectorAll('.tab-pane');
     
-    // Set first tab as active by default
-    if (tabButtons.length > 0 && tabPanes.length > 0) {
-        tabButtons[0].classList.add('active');
-        tabPanes[0].classList.add('active');
-    }
-    
     tabButtons.forEach(button => {
         button.addEventListener('click', () => {
             const targetTab = button.getAttribute('data-tab');

@@ -121,39 +121,519 @@ class FrontendController extends Controller
 
     public function features()
     {
-        $page = Page::where('slug', 'features')->first();
-        return view('frontend.features', compact('page'));
+        $page = Page::where('slug', 'features')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Features";
+        $meta_desc   = $page->meta_desc ?? "Explore the amazing features of $site_name. Powerful tools to generate, customize and manage your QR codes.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/features');
+
+        // === SEO Meta Tags ===
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        // === OpenGraph Tags ===
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name)
+            ->addProperty('type', 'website');
+
+        // === Twitter Cards ===
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        // === Schema.org JSON-LD (WebSite + WebPage + Breadcrumb) ===
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image,
+                            "width" => 300,
+                            "height" => 80
+                        ]
+                    ],
+                    "potentialAction" => [
+                        "@type" => "SearchAction",
+                        "target" => $current_url . "/search?query={search_term_string}",
+                        "query-input" => "required name=search_term_string"
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "datePublished" => "2025-01-01T00:00:00+00:00",
+                    "dateModified" => now()->toIso8601String(),
+                    "isPartOf" => [
+                        "@id" => $current_url
+                    ]
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Features",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.features", compact('page', 'setting', 'schemaMarkup'));
     }
+
 
     public function metagenerator()
     {
-        $page = Page::where('slug', 'meta-generator')->first();
-        return view('frontend.toolpages.meta-generator', compact('page'));
-    }
-       public function schemagenerator()
-    {
-        $page = Page::where('slug', 'meta-generator')->first();
-        return view('frontend.toolpages.schema-generator', compact('page'));
+        $page = Page::where('slug', 'meta-generator')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Meta Tag Generator";
+        $meta_desc   = $page->meta_desc ?? "Generate SEO-friendly meta tags for your website easily with $site_name Meta Generator tool.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/meta-generator');
+
+        // === SEO Meta Tags ===
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        // === OpenGraph Tags ===
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name)
+            ->addProperty('type', 'website');
+
+        // === Twitter Cards ===
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        // === Schema.org JSON-LD (WebSite + WebPage + Breadcrumb) ===
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image,
+                            "width" => 300,
+                            "height" => 80
+                        ]
+                    ],
+                    "potentialAction" => [
+                        "@type" => "SearchAction",
+                        "target" => $current_url . "/search?query={search_term_string}",
+                        "query-input" => "required name=search_term_string"
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "datePublished" => "2025-01-01T00:00:00+00:00",
+                    "dateModified" => now()->toIso8601String(),
+                    "isPartOf" => [
+                        "@id" => $current_url
+                    ]
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Meta Generator",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.toolpages.meta-generator", compact('page', 'setting', 'schemaMarkup'));
     }
 
+    public function schemagenerator()
+    {
+        $page = Page::where('slug', 'schema-generator')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Schema Generator";
+        $meta_desc   = $page->meta_desc ?? "Generate SEO-friendly structured data with $site_name Schema Generator tool. Improve your website's visibility in search engines.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/schema-generator');
+
+        // SEO Meta Tags
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        // OpenGraph
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name)
+            ->addProperty('type', 'website');
+
+        // Twitter Cards
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        // Schema
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image,
+                            "width" => 300,
+                            "height" => 80
+                        ]
+                    ],
+                    "potentialAction" => [
+                        "@type" => "SearchAction",
+                        "target" => $current_url . "/search?query={search_term_string}",
+                        "query-input" => "required name=search_term_string"
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "datePublished" => "2025-01-01T00:00:00+00:00",
+                    "dateModified" => now()->toIso8601String(),
+                    "isPartOf" => ["@id" => $current_url]
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Schema Generator",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.toolpages.schema-generator", compact('page', 'setting', 'schemaMarkup'));
+    }
 
     public function sitemapgenerator()
     {
-        $page = Page::where('slug', 'sitemap-generator')->first();
-        return view('frontend.toolpages.stemap-gennerator', compact('page'));
+        $page = Page::where('slug', 'sitemap-generator')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Sitemap Generator";
+        $meta_desc   = $page->meta_desc ?? "Easily generate XML sitemaps for your website with $site_name Sitemap Generator tool.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/sitemap-generator');
+
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name)
+            ->addProperty('type', 'website');
+
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image,
+                            "width" => 300,
+                            "height" => 80
+                        ]
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "datePublished" => "2025-01-01T00:00:00+00:00",
+                    "dateModified" => now()->toIso8601String()
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Sitemap Generator",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.toolpages.stemap-gennerator", compact('page', 'setting', 'schemaMarkup'));
     }
 
     public function robotsgenerator()
     {
-        $page = Page::where('slug', 'robots-generator')->first();
-        return view('frontend.toolpages.robots-generator', compact('page'));
+        $page = Page::where('slug', 'robots-generator')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Robots.txt Generator";
+        $meta_desc   = $page->meta_desc ?? "Create robots.txt files for your website with $site_name Robots Generator tool.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/robots-generator');
+
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name);
+
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image
+                        ]
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "dateModified" => now()->toIso8601String()
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Robots Generator",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.toolpages.robots-generator", compact('page', 'setting', 'schemaMarkup'));
     }
 
     public function robotsvalidator()
     {
-        $page = Page::where('slug', 'robots-validator')->first();
-        return view('frontend.toolpages.robots-validator', compact('page'));
+        $page = Page::where('slug', 'robots-validator')->firstOrFail();
+        $setting = WebSetting::first();
+
+        $site_name   = config('seotools.opengraph.defaults.site_name', config('app.name'));
+        $meta_title  = $page->page_name ?? "$site_name - Robots.txt Validator";
+        $meta_desc   = $page->meta_desc ?? "Validate your robots.txt file and ensure it follows best practices using $site_name Robots Validator tool.";
+        $meta_image  = asset('storage/settings/' . ($setting->site_logo ?? 'logo.png'));
+        $current_url = url('/robots-validator');
+
+        SEOTools::setTitle($meta_title);
+        SEOTools::setDescription($meta_desc);
+
+        SEOTools::opengraph()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->addImage($meta_image)
+            ->setSiteName($site_name);
+
+        SEOTools::twitter()
+            ->setTitle($meta_title)
+            ->setDescription($meta_desc)
+            ->setUrl($current_url)
+            ->setImage($meta_image)
+            ->setSite('@' . str_replace(' ', '', $site_name));
+
+        $schema = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebSite",
+                    "url" => $current_url,
+                    "name" => $site_name,
+                    "description" => $meta_desc,
+                    "publisher" => [
+                        "@type" => "Organization",
+                        "name" => $site_name,
+                        "logo" => [
+                            "@type" => "ImageObject",
+                            "url" => $meta_image
+                        ]
+                    ]
+                ],
+                [
+                    "@type" => "WebPage",
+                    "url" => $current_url,
+                    "name" => $meta_title,
+                    "description" => $meta_desc,
+                    "inLanguage" => "en-US",
+                    "dateModified" => now()->toIso8601String()
+                ],
+                [
+                    "@type" => "BreadcrumbList",
+                    "itemListElement" => [
+                        [
+                            "@type" => "ListItem",
+                            "position" => 1,
+                            "name" => "Home",
+                            "item" => url('/')
+                        ],
+                        [
+                            "@type" => "ListItem",
+                            "position" => 2,
+                            "name" => "Robots Validator",
+                            "item" => $current_url
+                        ]
+                    ]
+                ]
+            ]
+        ];
+        $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+
+        return view("frontend.toolpages.robots-validator", compact('page', 'setting', 'schemaMarkup'));
     }
+
 
     /*
 |--------------------------------------------------------------------------
@@ -331,6 +811,17 @@ class FrontendController extends Controller
         $setting = WebSetting::first();
         $article = BlogArticle::where('slug', $slug)->firstOrFail();
 
+        // Previous Article (smaller id in same category)
+        $previous = BlogArticle::where('id', '<', $article->id)
+            ->where('blog_category_id', $article->blog_category_id)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        // Next Article (greater id in same category)
+        $next = BlogArticle::where('id', '>', $article->id)
+            ->where('blog_category_id', $article->blog_category_id)
+            ->orderBy('id', 'asc')
+            ->first();
         $page = ['page_name' => $article->page_title];
         $meta_title = $article->title ?? "Welcome to Our Main article";
         $meta_desc = $article->meta_desc ?? "Description of the main article";
@@ -456,6 +947,8 @@ class FrontendController extends Controller
             'tags',
             'categories',
             'recentposts',
+            'previous',
+            'next',
             // 'comments',
             'schemaMarkup',
             'breadcrumbsMarkup'
@@ -481,7 +974,7 @@ class FrontendController extends Controller
         $twitter_handle = '@EstateGuideBlog'; // ✅ Update with your real handle or leave empty if you don’t have
 
         // === SEO Meta Tags ===
-        // SEOTools::setTitle($meta_title);
+        SEOTools::setTitle($meta_title);
         SEOTools::setDescription($meta_desc);
         SEOTools::setCanonical($current_url);
 
@@ -636,7 +1129,7 @@ class FrontendController extends Controller
         $twitter_handle = $setting->site_twitter ?? '@YourSiteHandle'; // <- Adjust manually
 
         // === SEO Meta Tags ===
-        // SEOTools::setTitle($meta_title);
+        SEOTools::setTitle($meta_title);
         SEOTools::setDescription($meta_desc);
         SEOTools::setCanonical(url()->current());
         // === OpenGraph Meta ===
@@ -750,7 +1243,7 @@ class FrontendController extends Controller
         $twitter_handle = '@EstateGuideBlog'; // ✅ Replace with actual if available
 
         // === SEO Meta Tags ===
-        // SEOTools::setTitle($meta_title);
+        SEOTools::setTitle($meta_title);
         SEOTools::setDescription($meta_desc);
         SEOTools::setCanonical($current_url);
 
@@ -828,7 +1321,7 @@ class FrontendController extends Controller
         $current_url = url()->current();
 
         // === SEO Meta Tags ===
-        // SEOTools::setTitle($meta_title);
+        SEOTools::setTitle($meta_title);
         SEOTools::setDescription($meta_desc);
         SEOTools::setCanonical($current_url);
 
@@ -881,7 +1374,7 @@ class FrontendController extends Controller
 
         $schemaMarkup = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 
-        return view('frontend.discalimer', compact('page', 'setting', 'schemaMarkup'));
+        return view('frontend.disclaimer', compact('page', 'setting', 'schemaMarkup'));
     }
 
     /*

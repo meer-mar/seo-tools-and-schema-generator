@@ -12,8 +12,8 @@
         <div class="shape-3d"></div>
 
         <div class="container hero-content">
-            <h1>Robots.txt Generator</h1>
-            <p>Create professional robots.txt files with our advanced generator. Use templates, customize rules, and generate compliant robots.txt files for your website.</p>
+            <h1>{{$page->title}}</h1>
+            <p>{!!$page->page_desc!!}</p>
             <button class="btn btn-primary" onclick="document.querySelector('.main-tools').scrollIntoView()">Start Generating</button>
         </div>
     </section>
